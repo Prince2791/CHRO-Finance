@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The CHRO's Call — Kaveri Foods</title>
+<style>
+:root{color-scheme:light;--ink:#1A1A1A;--paper:#FCF8F0;--card:#fff;--line:#DDD5C6;--soft:#555;--orange:#F4900F;--dark:#B34700;--tint:#FDEBD3;--navy:#14213D;--navy2:#22335A;--good:#2E6B2E;--goodbg:#E3F1E3;--bad:#A50000;--badbg:#FBE7E7}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 Calibri,Carlito,'Segoe UI',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0 0 8px;line-height:1.15}
+p{margin:0 0 10px}
+.hdr{display:flex;align-items:stretch;min-height:60px;background:#fff}
+.hdr .logo{width:190px;flex:none;display:flex;align-items:center;justify-content:center;padding:6px 10px}
+.hdr .bar{flex:1;background:var(--orange);display:flex;align-items:center;justify-content:center;padding:8px 14px;text-align:center}
+.hdr .bar span{font-weight:700;font-size:clamp(15px,2.2vw,24px);color:#000}
+@media(max-width:560px){.hdr .logo{width:100px}}
+.desk{background:var(--navy);color:#fff}
+.desk .in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.desk .co{font-weight:700;font-size:18px;margin-right:auto}
+.desk .co small{display:block;font-weight:400;color:#C9D1E4;font-size:13px}
+.desk .k{min-width:92px}
+.desk .k b{display:block;font-size:20px;color:#FFC069}
+.desk .k span{font-size:12px;color:#C9D1E4;text-transform:uppercase;letter-spacing:.04em}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+.steps{display:flex;gap:6px;margin:0 0 16px}
+.steps span{flex:1;height:7px;background:#E6DFD2}
+.steps span.on{background:var(--orange)}
+.steps span.cur{background:var(--navy)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px;align-items:start}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'brief live' 'lev live' 'memo live';grid-template-rows:auto auto 1fr;gap:0 18px;align-items:start}
+.rgrid .a1{grid-area:brief}.rgrid .a2{grid-area:lev}.rgrid .a3{grid-area:memo}.rgrid .a4{grid-area:live;position:sticky;top:12px}
+@media(max-width:860px){.cols{grid-template-columns:1fr}.rgrid{grid-template-columns:1fr;grid-template-areas:'brief' 'lev' 'live' 'memo'}.rgrid .a4{position:static}.desk .in{gap:10px}.desk .co{width:100%}.desk .k{min-width:0;flex:1}}
+.card{background:var(--card);border:1px solid var(--line);padding:18px 20px;margin-bottom:16px}
+.tag{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--dark);margin-bottom:4px}
+.msg{display:flex;gap:12px;align-items:center;margin:6px 0 12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.av{width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.msg .who b{display:block}
+.msg .who span{font-size:14px;color:var(--soft)}
+.brief p{margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+table.mini{margin:6px 0 10px;font-size:15px}
+table.mini th,table.mini td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left}
+table.mini th{background:var(--tint)}
+.lever{margin:16px 0 6px}
+.lever .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.lever label{font-weight:700}
+.lever output{font-weight:700;font-size:22px;color:var(--dark);white-space:nowrap}
+.lever .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+input[type=range]{width:100%;height:36px;accent-color:var(--orange);margin:2px 0}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.seg button{flex:1;background:#fff;border:2px solid var(--line);font-weight:700;padding:10px;min-height:44px}
+.seg button[aria-pressed=true]{border-color:var(--orange);background:var(--tint)}
+.live h3{font-size:18px}
+.live .note{font-size:13px;color:var(--soft);margin:-2px 0 8px}
+.stmt td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.stmt td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stmt tr.b td{font-weight:700;border-top:2px solid var(--ink)}
+.stmt tr.hl td{background:#FFF4E4}
+.grid3 td,.grid3 th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+.grid3 th{background:var(--orange)}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.chip{border:2px solid var(--line);padding:10px 12px;background:#fff}
+.chip.ok{border-color:var(--good);background:var(--goodbg)}
+.chip.no{border-color:var(--bad);background:var(--badbg)}
+.chip span{display:block;font-size:13px;color:var(--soft)}
+.chip b{font-size:20px}
+.chip i{display:block;font-size:12px;color:var(--soft);font-style:normal}
+label.lbl{display:block;font-weight:700;margin:14px 0 6px}
+textarea,input[type=text]{width:100%;font:16px Calibri,Carlito,Arial,sans-serif;padding:10px;border:1px solid var(--line);background:#fff}
+button{font:700 16px Calibri,Carlito,Arial,sans-serif;border:0;padding:12px 20px;cursor:pointer;min-height:44px;color:var(--ink)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.primary{background:var(--orange);color:#000}
+.primary:disabled{background:#EAD7BC;color:#6b6b6b;cursor:not-allowed}
+.ghost{background:#fff;border:1px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.small{font-size:14px}.muted{color:var(--soft)}
+.headline{font-size:clamp(22px,3vw,30px);font-weight:700;margin:4px 0 12px}
+.story p{margin:0 0 8px}
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.meter{border:1px solid var(--line);background:#fff;padding:12px}
+.meter .lab{display:flex;justify-content:space-between;font-weight:700}
+.meter .track{height:14px;background:#EFE9DD;margin-top:8px}
+.meter .fill{height:14px;background:var(--orange)}
+.meter.p .fill{background:var(--navy)}
+.cfo{border-left:6px solid var(--orange);background:var(--tint);padding:12px 16px;margin:12px 0}
+.memo{border:1px dashed var(--line);background:#FFFDF8;padding:10px 12px;font-style:italic}
+.profile{background:var(--navy);color:#fff;padding:20px}
+.profile .big{font-size:clamp(26px,4vw,38px);font-weight:700;color:#FFC069}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.tile{border:1px solid var(--line);background:#fff;padding:10px 12px}
+.tile .v{font-size:24px;font-weight:700;color:var(--dark)}
+.scroll{overflow-x:auto}
+.tbl th{background:var(--orange);text-align:left;padding:6px 8px}
+.tbl td{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.tbl td.n,.tbl th.n{text-align:right;white-space:nowrap}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pills label{border:1px solid var(--line);background:#fff;padding:8px 14px;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px}
+.pills label:has(input:checked){border-color:var(--orange);background:var(--tint)}
+.barrow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr) 70px;gap:10px;align-items:center;margin:5px 0}
+.barrow .track{background:#EFE9DD;height:14px}.barrow .fill{background:var(--orange);height:14px}
+ul{margin:6px 0;padding-left:22px}
+details{margin-top:8px}summary{cursor:pointer;font-weight:700}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="hdr"><div class="logo"><img src="iimv-logo.png" alt="IIM Visakhapatnam" style="max-width:100%;max-height:50px"></div><div class="bar"><span>Indian Institute of Management Visakhapatnam</span></div></div>
+<div class="desk"><div class="in" id="desk"></div></div>
+<main id="app"><p class="muted">Loading…</p></main>
+<script src="config.js"></script>
+<script src="rounds.js"></script>
+<script>
+{
+const {ROUNDS}=window.KAVERI;
+const KEY='chrocall1';
+const $=id=>document.getElementById(id);
+const app=$('app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let db=null,dbTried=false;
+function fresh(){return{id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:'',stage:'intro',i:0,v:null,calls:{},feedback:null};}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.id&&s.calls)return s;}catch(e){}return fresh();}
+let S=load();
+const tot=k=>Object.values(S.calls).reduce((a,c)=>a+(c[k]||0),0);
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}push();}
+const CFG=window.APP_CONFIG||{};const API=(CFG.API_URL||'').trim();const SESSION=CFG.SESSION||'default';
+let pushT=null;
+function push(){
+  if(!API||!S.name)return;
+  clearTimeout(pushT);
+  pushT=setTimeout(()=>{
+    const rec={action:'save',session:SESSION,id:S.id,name:S.name,calls:S.calls,fin:tot('fin'),ppl:tot('ppl'),n:Object.keys(S.calls).length,done:!!S.feedback,feedback:S.feedback,at:Date.now()};
+    fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(rec)}).catch(()=>{});
+  },300);
+}
+function initials(n){return n.split(/[ ,.]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();}
+function desk(){
+  const n=Object.keys(S.calls).length;
+  $('desk').innerHTML=`<div class="co">Kaveri Foods Ltd<small>${S.name?'CHRO: '+esc(S.name):'Office of the CHRO'}</small></div>
+  <div class="k"><span>Calls made</span><b>${n} / ${ROUNDS.length}</b></div>
+  <div class="k"><span>Business</span><b>${n?tot('fin'):'–'}</b></div>
+  <div class="k"><span>People</span><b>${n?tot('ppl'):'–'}</b></div>`;
+}
+function steps(){return '<div class="steps">'+ROUNDS.map((R,k)=>`<span class="${S.calls[R.id]?'on':k===S.i?'cur':''}"></span>`).join('')+'</div>';}
+function render(){
+  if(location.hash==='#instructor')return instructor();
+  desk();
+  ({intro,round,outcome,summary,feedback,done}[S.stage]||intro)();
+}
+function conn(){const c=$('conn');if(c)c.textContent=API?'Your calls go to your instructor.':'Demo mode: nothing is sent to the instructor.';}
+
+function intro(){
+  app.innerHTML=`<div class="card" style="max-width:760px"><span class="tag">HR finance simulation</span><h1>The CHRO’s Call</h1>
+  <p>You are the new CHRO of <b>Kaveri Foods Ltd</b>, an ₹800 crore packaged-foods company with 2,500 employees. Over the next 25 minutes six people will bring you a problem: the CEO, the CFO, the union and the head of Sales.</p>
+  <p>For each one you <b>set the numbers yourself</b> using sliders. The income statement, balance sheet, cash flow, ratios, break-even or cost charge updates as you move them. Then you write your call to the CEO in a line or two and commit.</p>
+  <p>Only then do you see what happened to the business and to your people. Each call earns a <b>Business</b> score and a <b>People</b> score out of 10. There is no single right answer, but there are bad ones.</p>
+  <label class="lbl" for="nm">Your name (first name is fine)</label><input type="text" id="nm" maxlength="40" value="${esc(S.name)}" autocomplete="off">
+  <div class="row"><button class="primary" id="go" ${S.name?'':'disabled'}>Take the chair</button><span class="small muted" id="conn"></span></div></div>`;
+  conn();
+  $('nm').oninput=e=>{$('go').disabled=!e.target.value.trim();};
+  $('go').onclick=()=>{S.name=$('nm').value.trim();S.stage='round';S.i=0;S.v=null;persist();render();window.scrollTo(0,0);};
+}
+function defs(R){const v={};R.levers.forEach(l=>v[l.k]=l.def);return v;}
+function liveHtml(R,v){
+  const L=R.live(v);let h=`<h3>${esc(L.title)}</h3><p class="note">Updates as you move the sliders.</p>`;
+  if(L.rows)h+=`<table class="stmt">${L.rows.map(r=>`<tr class="${r[2]||''}"><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>`;
+  if(L.grid)h+=`<div class="scroll"><table class="grid3"><tr>${L.grid[0].map(c=>`<th>${c}</th>`).join('')}</tr>${L.grid.slice(1).map(r=>`<tr>${r.map((c,j)=>j?`<td>${c}</td>`:`<td><b>${c}</b></td>`).join('')}</tr>`).join('')}</table></div>`;
+  h+=`<div class="chips">${L.kpis.map(k=>`<div class="chip ${k.ok===true?'ok':k.ok===false?'no':''}"><span>${k.l}</span><b>${k.v}</b>${k.note?`<i>${k.note}</i>`:''}</div>`).join('')}</div>`;
+  return h;
+}
+function round(){
+  const R=ROUNDS[S.i];if(!S.v)S.v=defs(R);const v=S.v;
+  app.innerHTML=steps()+`<div class="rgrid">
+  <div class="card a1"><span class="tag">Call ${S.i+1} of ${ROUNDS.length} · ${esc(R.topic)}</span><h2>${esc(R.title)}</h2>
+   <div class="msg"><div class="av">${initials(R.from)}</div><div class="who"><b>${esc(R.from)}</b><span>to: CHRO</span></div></div>
+   <div class="brief">${R.brief}</div></div>
+  <div class="card a2"><h3>Your decision</h3>${R.levers.map(l=>l.seg?`<div class="lever"><div class="top"><label id="lb_${l.k}">${esc(l.label)}</label></div><div class="seg" role="group" aria-labelledby="lb_${l.k}">${l.seg.map((s,j)=>`<button type="button" data-k="${l.k}" data-v="${l.min+j}" aria-pressed="${v[l.k]===l.min+j}">${esc(s)}</button>`).join('')}</div></div>`
+     :`<div class="lever"><div class="top"><label for="in_${l.k}">${esc(l.label)}</label><output id="o_${l.k}">${l.fmt(v[l.k])}</output></div><input type="range" id="in_${l.k}" min="${l.min}" max="${l.max}" step="${l.step}" value="${v[l.k]}"><div class="ends"><span>${l.fmt(l.min)}</span><span>${l.fmt(l.max)}</span></div></div>`).join('')}</div>
+  <div class="card live a4" id="live" aria-live="polite">${liveHtml(R,v)}</div>
+  <div class="card a3"><label class="lbl" for="memo" style="margin-top:0">Your call to the CEO, in a line or two: what you decided and why</label>
+   <textarea id="memo" rows="3" maxlength="400">${esc(S.memo||'')}</textarea>
+   <div class="row"><button class="primary" id="commit" disabled>Make the call</button><span class="small muted" id="hint">Write at least a short reason to commit.</span></div></div></div>`;
+  const upd=()=>{$('live').innerHTML=liveHtml(R,S.v);};
+  R.levers.forEach(l=>{
+    if(l.seg){app.querySelectorAll(`.seg button[data-k="${l.k}"]`).forEach(b=>b.onclick=()=>{S.v[l.k]=+b.dataset.v;app.querySelectorAll(`.seg button[data-k="${l.k}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));upd();});}
+    else{const el=$('in_'+l.k);el.oninput=()=>{S.v[l.k]=+el.value;$('o_'+l.k).textContent=l.fmt(S.v[l.k]);upd();};}
+  });
+  const chk=()=>{const ok=$('memo').value.trim().length>=12;$('commit').disabled=!ok;$('hint').textContent=ok?'Your call is final once you commit.':'Write at least a short reason to commit.';};
+  $('memo').oninput=()=>{S.memo=$('memo').value;chk();};chk();
+  $('commit').onclick=()=>{
+    const o=R.outcome({...S.v});
+    S.calls[R.id]={v:{...S.v},memo:$('memo').value.trim(),fin:o.fin,ppl:o.ppl,at:Date.now()};
+    S.memo='';S.stage='outcome';persist();render();window.scrollTo(0,0);
+  };
+}
+function headline(f,p){const t=f+p;if(t>=17)return'Strong call.';if(f>=7&&p<5)return'The numbers work, but your people paid for it.';if(p>=7&&f<5)return'Your people are with you, but the business paid for it.';if(t>=12)return'A reasonable call, with costs.';return'This call went badly.';}
+function outcome(){
+  const R=ROUNDS[S.i],c=S.calls[R.id];if(!c){S.stage='round';return render();}
+  const o=R.outcome({...c.v});const last=S.i===ROUNDS.length-1;
+  app.innerHTML=steps()+`<div class="cols"><div><div class="card"><span class="tag">Call ${S.i+1} · ${esc(R.topic)} · what happened</span>
+   <div class="headline">${headline(o.fin,o.ppl)}</div>
+   <div class="meters"><div class="meter"><div class="lab"><span>Business</span><span>${o.fin} / 10</span></div><div class="track"><div class="fill" style="width:${o.fin*10}%"></div></div></div>
+   <div class="meter p"><div class="lab"><span>People</span><span>${o.ppl} / 10</span></div><div class="track"><div class="fill" style="width:${o.ppl*10}%"></div></div></div></div>
+   <div class="story">${o.story.map(s=>`<p>${s}</p>`).join('')}</div>
+   <div class="scroll"><table class="grid3"><tr>${o.table[0].map(x=>`<th>${x}</th>`).join('')}</tr>${o.table.slice(1).map(r=>`<tr>${r.map((x,j)=>j?`<td>${x}</td>`:`<td><b>${x}</b></td>`).join('')}</tr>`).join('')}</table></div></div></div>
+  <div><div class="card"><h3>Your call</h3><p class="small muted">${R.levers.map(l=>esc(l.label)+': <b>'+l.fmt(c.v[l.k])+'</b>').join(' · ')}</p><div class="memo">${esc(c.memo)}</div>
+   <div class="cfo"><b>CFO’s view.</b> ${esc(o.cfo)}</div>
+   <h3>What strong CHROs weighed</h3><ul>${o.weigh.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>
+   <div class="row"><button class="primary" id="nx">${S.stage==='review'?'Next':last?'See my CHRO scorecard':'Next call'}</button></div></div></div></div>`;
+  $('nx').onclick=()=>{if(last){S.stage=S.feedback?'done':'summary';}else{S.i++;S.v=null;S.stage='round';}persist();render();window.scrollTo(0,0);};
+}
+function profile(){const f=tot('fin'),p=tot('ppl');if(f>=45&&p>=45)return['Strategic partner','You balanced the numbers and the people. The CFO and the union both trust you.'];
+  if(f-p>=8)return['Cost guardian','The CFO loves you. Your people are less sure: watch attrition and trust.'];
+  if(p-f>=8)return['People champion','Your people trust you. The board will want to see that you can also protect profit and cash.'];
+  return['Developing balance','Some calls worked and some cost you. Look at where the business and people scores split.'];}
+function scorecard(){const [t,d]=profile();
+  return `<div class="profile"><span class="tag" style="color:#FFC069">Your CHRO scorecard</span><div class="big">${t}</div><p>${d}</p>
+  <p><b>Business ${tot('fin')} / 60 · People ${tot('ppl')} / 60</b></p></div>
+  <div class="card"><div class="scroll"><table class="tbl"><tr><th>Call</th><th>Topic</th><th class="n">Business</th><th class="n">People</th></tr>
+  ${ROUNDS.map((R,k)=>{const c=S.calls[R.id];return `<tr><td>${k+1}. ${esc(R.title)}</td><td>${esc(R.topic)}</td><td class="n">${c?c.fin:'–'}</td><td class="n">${c?c.ppl:'–'}</td></tr>`;}).join('')}</table></div></div>`;}
+function summary(){app.innerHTML=scorecard()+`<div class="card"><p>One last step: two minutes of feedback on today’s session.</p><div class="row"><button class="primary" id="fbgo">Give feedback</button></div></div>`;
+  $('fbgo').onclick=()=>{S.stage='feedback';persist();render();window.scrollTo(0,0);};}
+function feedback(){
+  app.innerHTML=`<form class="card" id="fb" style="max-width:820px"><h2>Your feedback</h2><p class="muted">It shapes how this session is taught next time.</p>
+  <label class="lbl">How confident are you now in using each tool in your role? (1 = not at all, 5 = fully)</label>
+  <div class="scroll"><table class="tbl"><tr><th>Tool</th>${[1,2,3,4,5].map(n=>`<th class="n">${n}</th>`).join('')}</tr>
+  ${ROUNDS.map(R=>`<tr><td>${esc(R.topic)}</td>${[1,2,3,4,5].map(n=>`<td class="n"><input type="radio" name="t_${R.id}" value="${n}" required aria-label="${esc(R.topic)} ${n}"></td>`).join('')}</tr>`).join('')}</table></div>
+  <label class="lbl">Which call was hardest?</label><div class="pills">${ROUNDS.map((R,k)=>`<label><input type="radio" name="hard" value="${R.id}">${k+1}. ${esc(R.topic)}</label>`).join('')}</div>
+  <label class="lbl">Overall, how useful was today’s session for your work? (1–5)</label>
+  <div class="pills">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="useful" value="${n}" required>${n}</label>`).join('')}</div>
+  <label class="lbl" for="best">What was most useful?</label><textarea id="best" name="best" rows="2" maxlength="500"></textarea>
+  <label class="lbl" for="unclear">What was unclear, or needs more time?</label><textarea id="unclear" name="unclear" rows="2" maxlength="500"></textarea>
+  <label class="lbl" for="act">One thing you will do differently as CHRO</label><textarea id="act" name="act" rows="2" maxlength="500"></textarea>
+  <div class="row"><button class="primary" type="submit">Submit feedback</button></div></form>`;
+  $('fb').onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target);const conf={};ROUNDS.forEach(R=>conf[R.id]=+fd.get('t_'+R.id));
+    S.feedback={conf,hard:fd.get('hard')||'',useful:+fd.get('useful'),best:String(fd.get('best')||'').trim(),unclear:String(fd.get('unclear')||'').trim(),act:String(fd.get('act')||'').trim(),at:Date.now()};
+    S.stage='done';persist();render();window.scrollTo(0,0);};
+}
+function done(){
+  app.innerHTML=scorecard()+`<div class="card"><h2>Thank you</h2><p>Your calls and feedback ${API?'have been sent to your instructor':'are saved on this device only (demo mode)'}.</p>
+  <div class="row"><button class="ghost" id="rev">Look back at my calls</button></div></div>`;
+  $('rev').onclick=()=>{S.i=0;S.stage='review';persist();review();};
+}
+function review(){S.stage='review';desk();
+  const R=ROUNDS[S.i];outcome();const last=S.i===ROUNDS.length-1;
+  $('nx').textContent=last?'Back to my scorecard':'Next call';
+  $('nx').onclick=()=>{if(last){S.stage='done';S.i=ROUNDS.length-1;persist();render();}else{S.i++;review();}window.scrollTo(0,0);};
+}
+
+// ---------- Instructor view ----------
+let players=[],loaded=false,loadErr='',pollT=null;
+async function fetchPlayers(){
+  let key='';try{key=localStorage.getItem('chroKey')||'';}catch(e){}
+  try{const r=await fetch(API+(API.includes('?')?'&':'?')+new URLSearchParams({action:'data',key,session:SESSION}),{redirect:'follow'});const j=await r.json();
+    if(j.error){loadErr=/key/i.test(j.error)?'key':j.error;}else{players=j.players||[];loaded=true;loadErr='';}
+  }catch(e){loadErr='net';}
+  if(location.hash==='#instructor'){render();clearTimeout(pollT);pollT=setTimeout(fetchPlayers,20000);}
+}
+const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:NaN;
+const r1=x=>isNaN(x)?'–':Math.round(x*10)/10;
+function bar(label,v,max){const w=isNaN(v)?0:Math.max(1,100*v/max);return `<div class="barrow"><span>${label}</span><span class="track"><span class="fill" style="width:${w}%;display:block"></span></span><span class="small">${r1(v)}</span></div>`;}
+function instructor(){
+  $('desk').innerHTML='<div class="co">Instructor view<small>The CHRO’s Call · Kaveri Foods</small></div>';
+  if(!API){app.innerHTML=`<div class="card"><h1>Instructor view</h1><p>No Google Sheet is connected. Paste your Apps Script web app URL into <b>config.js</b> (see README).</p><p><a href="#">Back to the game</a></p></div>`;return;}
+  let key='';try{key=localStorage.getItem('chroKey')||'';}catch(e){}
+  if(!key||loadErr==='key'){app.innerHTML=`<form class="card" id="kf" style="max-width:560px"><h1>Instructor view</h1>${loadErr==='key'?'<p class="warn" style="color:var(--bad)">That key was not accepted.</p>':''}<label class="lbl" for="ik">Instructor key (set in the Apps Script)</label><input type="text" id="ik" autocomplete="off"><div class="row"><button class="primary">Open</button><a href="#" class="small">Back to the game</a></div></form>`;
+    $('kf').onsubmit=e=>{e.preventDefault();try{localStorage.setItem('chroKey',$('ik').value.trim());}catch(x){}loadErr='';fetchPlayers();};return;}
+  if(!loaded){app.innerHTML='<div class="card"><p>Loading responses…</p></div>';fetchPlayers();return;}
+  const P=players,n=P.length,F=P.map(p=>p.feedback).filter(Boolean);
+  let h=`<div class="card"><div class="tiles">
+   <div class="tile"><span class="small muted">Joined</span><div class="v">${n}</div></div>
+   <div class="tile"><span class="small muted">Finished feedback</span><div class="v">${F.length}</div></div>
+   <div class="tile"><span class="small muted">Avg business</span><div class="v">${n?r1(mean(P.map(p=>+p.fin||0))):'–'}</div></div>
+   <div class="tile"><span class="small muted">Avg people</span><div class="v">${n?r1(mean(P.map(p=>+p.ppl||0))):'–'}</div></div></div>
+   <div class="row"><button class="ghost" id="csv">Copy all data (CSV)</button><button class="ghost" id="rf">Refresh</button><span class="small muted" id="csvMsg">${loadErr==='net'?'Could not reach the Google Sheet; showing the last data.':'Refreshes every 20 seconds.'}</span><a href="#" class="small">Back to the game</a></div></div>`;
+  ROUNDS.forEach((R,k)=>{
+    const cs=P.filter(p=>p.calls&&p.calls[R.id]).map(p=>({name:p.name,...p.calls[R.id]}));
+    h+=`<div class="card"><span class="tag">Call ${k+1} · ${esc(R.topic)}</span><h2>${esc(R.title)}</h2>
+    <p class="small muted">${cs.length} calls · average business ${r1(mean(cs.map(c=>c.fin)))} · average people ${r1(mean(cs.map(c=>c.ppl)))}</p>
+    <div class="tiles">${R.levers.map(l=>{const xs=cs.map(c=>c.v[l.k]);return `<div class="tile"><span class="small muted">${esc(l.label)}</span><div class="v" style="font-size:20px">${xs.length?(l.seg?l.seg.map((s,j)=>s+' '+xs.filter(x=>x===l.min+j).length).join(' · '):l.fmt(mean(xs))):'–'}</div><span class="small muted">${xs.length&&!l.seg?'range '+l.fmt(Math.min(...xs))+' to '+l.fmt(Math.max(...xs)):l.seg?'count':'average'}</span></div>`;}).join('')}</div>
+    <details><summary>Every call and memo (${cs.length})</summary><div class="scroll"><table class="tbl"><tr><th>Name</th>${R.levers.map(l=>`<th>${esc(l.label)}</th>`).join('')}<th class="n">Bus.</th><th class="n">Ppl</th><th>Memo</th></tr>
+    ${cs.sort((a,b)=>(b.fin+b.ppl)-(a.fin+a.ppl)).map(c=>`<tr><td>${esc(c.name)}</td>${R.levers.map(l=>`<td>${l.fmt(c.v[l.k])}</td>`).join('')}<td class="n">${c.fin}</td><td class="n">${c.ppl}</td><td>${esc(c.memo)}</td></tr>`).join('')}</table></div></details></div>`;});
+  h+=`<div class="card"><h2>Feedback (${F.length})</h2><h3>Confidence using each tool (1–5)</h3>${ROUNDS.map(R=>bar(esc(R.topic),mean(F.map(f=>f.conf&&f.conf[R.id]).filter(Boolean)),5)).join('')}
+  ${bar('<b>Overall usefulness</b>',mean(F.map(f=>f.useful).filter(Boolean)),5)}
+  <h3 style="margin-top:12px">Hardest call</h3>${ROUNDS.map((R,k)=>bar((k+1)+'. '+esc(R.topic),F.filter(f=>f.hard===R.id).length,Math.max(1,F.length))).join('')}
+  ${['best','unclear','act'].map(k=>`<details><summary>${{best:'Most useful',unclear:'Unclear or needs more time',act:'One thing they will do differently'}[k]} (${F.filter(f=>f[k]).length})</summary><ul class="small">${F.filter(f=>f[k]).map(f=>`<li>${esc(f[k])}</li>`).join('')}</ul></details>`).join('')}</div>
+  <div class="card"><h2>Scores</h2><div class="scroll"><table class="tbl"><tr><th>Name</th>${ROUNDS.map((R,k)=>`<th class="n">${k+1}</th>`).join('')}<th class="n">Business</th><th class="n">People</th></tr>
+  ${[...P].sort((a,b)=>((+b.fin||0)+(+b.ppl||0))-((+a.fin||0)+(+a.ppl||0))).map(p=>`<tr><td>${esc(p.name)}</td>${ROUNDS.map(R=>{const c=p.calls&&p.calls[R.id];return `<td class="n">${c?c.fin+' / '+c.ppl:'–'}</td>`;}).join('')}<td class="n"><b>${+p.fin||0}</b></td><td class="n"><b>${+p.ppl||0}</b></td></tr>`).join('')}</table></div><p class="small muted">Each cell is business / people, out of 10.</p></div>`;
+  app.innerHTML=h;
+  $('rf').onclick=()=>fetchPlayers();
+  $('csv').onclick=()=>{
+    const head=['name','business_total','people_total',...ROUNDS.flatMap((R,k)=>[...R.levers.map(l=>'c'+(k+1)+'_'+l.k),'c'+(k+1)+'_business','c'+(k+1)+'_people','c'+(k+1)+'_memo']),...ROUNDS.map((R,k)=>'fb_conf_c'+(k+1)),'fb_hardest','fb_useful','fb_most_useful','fb_unclear','fb_will_do'];
+    const q=v=>{const s=String(v??'');return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
+    const rows=P.map(p=>[p.name,p.fin,p.ppl,...ROUNDS.flatMap(R=>{const c=p.calls&&p.calls[R.id];return c?[...R.levers.map(l=>c.v[l.k]),c.fin,c.ppl,c.memo]:[...R.levers.map(()=>''),'','',''];}),...ROUNDS.map(R=>p.feedback&&p.feedback.conf?p.feedback.conf[R.id]:''),p.feedback?p.feedback.hard:'',p.feedback?p.feedback.useful:'',p.feedback?p.feedback.best:'',p.feedback?p.feedback.unclear:'',p.feedback?p.feedback.act:'']);
+    const text=[head,...rows].map(r=>r.map(q).join(',')).join('\n');
+    navigator.clipboard.writeText(text).then(()=>{$('csvMsg').textContent='Copied. Paste into Excel or Google Sheets.';},()=>{$('csvMsg').textContent='Copy was blocked by the browser.';});
+  };
+}
+window.addEventListener('hashchange',render);
+if(S.stage==='review')S.stage='done';
+render();
+push();
+}
+</script>
+</body>
+</html>
